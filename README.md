@@ -53,10 +53,10 @@ A convenience method specifically for dropdown lists and collections:
 
 ```ruby
 # Automatically includes :display_name for the model and associations
-zones = Zone.pluck_with_display_name(:id, :name, partner: [:name], location: [:name])
+articles = Article.pluck_with_display_name(:id, :name, author: [:name, :email])
 
-zones.first.display_name         # => "Zone Name"
-zones.first.partner.display_name # => "Partner Name"
+articles.first.display_name         # => "Article Name"
+articles.first.author.display_name # => "Author Name <author@example.com>"
 ```
 
 ## How it works

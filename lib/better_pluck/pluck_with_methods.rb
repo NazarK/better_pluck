@@ -45,8 +45,8 @@ module BetterPluck::PluckWithMethods
       end
     end
 
-    # usage: zones = Zone.pluck_with_display_name(:id,:name, partner: [:имя,:email], location: [:name])
-    # zones.first.display_name, zones.first.partner.display_name
+    # usage: articles = Article.pluck_with_display_name(:id,:name, author: [:name,:email])
+    # articles.first.display_name, articles.first.author.display_name
     def pluck_with_display_name(*fields_and_methods)
       fields_and_methods << :display_name unless fields_and_methods.include?(:display_name)
 
