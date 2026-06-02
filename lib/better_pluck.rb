@@ -5,5 +5,5 @@ module BetterPluck
 end
 
 ActiveSupport.on_load(:active_record) do
-  include PluckWithMethods
+  include BetterPluck::PluckWithMethods
 end

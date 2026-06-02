@@ -2,14 +2,16 @@
 
 `BetterPluck` adds `pluck_with_methods` and `pluck_with_display_name` to ActiveRecord. These methods allow you to pluck not only database columns but also virtual methods and association data, returning lightweight `Struct` objects instead of heavy ActiveRecord instances.
 
-This approach can reduce memory usage by up to 3x compared to loading full ActiveRecord objects.
+This approach can reduce memory usage by up to 3-20x compared to loading full ActiveRecord objects.
+
+Primary purpose: to be used in huge form dropdowns for select inputs.
 
 ## Installation
 
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'better_pluck', path: '~/dev/better_pluck'
+gem 'better_pluck', github: "NazarK/better_pluck"
 ```
 
 And then execute:
@@ -36,8 +38,8 @@ You can also pluck data from nested associations:
 
 ```ruby
 articles = Article.pluck_with_methods(
-  :id, 
-  :name, 
+  :id,
+  :name,
   author: [:name, :email, :display_name]
 )
 
@@ -70,7 +72,3 @@ zones.first.partner.display_name # => "Partner Name"
 *   ActiveRecord >= 6.0
 *   method_source
 *   concurrent-ruby
-
-## License
-
-The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).

@@ -15,7 +15,8 @@
 
 #NK 2026-10-13, done with Gemini AI
 
-module PluckWithMethods
+module BetterPluck
+  module PluckWithMethods
   extend ActiveSupport::Concern
 
   # Use Concurrent::Map for thread-safe caching across multiple Puma threads
@@ -184,3 +185,4 @@ module PluckWithMethods
 
   end
 end
+  end
