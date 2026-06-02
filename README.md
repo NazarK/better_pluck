@@ -11,7 +11,7 @@ Primary purpose: to be used in huge form dropdowns for select inputs.
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'better_pluck', github: "NazarK/better_pluck"
+gem 'better_pluck'
 ```
 
 And then execute:
