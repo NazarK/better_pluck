@@ -45,8 +45,8 @@ module BetterPluck::PluckWithMethods
       end
     end
 
-    # usage: articles = Article.pluck_with_display_name(:id,:name, author: [:name,:email])
-    # articles.first.display_name, articles.first.author.display_name
+    # usage: zones = Zone.pluck_with_display_name(:id,:name, partner: [:имя,:email], location: [:name])
+    # zones.first.display_name, zones.first.partner.display_name
     def pluck_with_display_name(*fields_and_methods)
       fields_and_methods << :display_name unless fields_and_methods.include?(:display_name)
 
@@ -124,7 +124,7 @@ module BetterPluck::PluckWithMethods
 
       metadata[:associations].each do |assoc_name, sub_metadata|
         assoc_reflection = klass.reflect_on_association(assoc_name)
-        # ARs left_joins usually uses the table name for the join alias unless there is a collision
+        # AR's left_joins usually uses the table name for the join alias unless there's a collision
         _pluck_methods_build_columns(assoc_reflection.klass, sub_metadata, list, assoc_reflection.table_name)
       end
     end
