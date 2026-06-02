@@ -6,7 +6,7 @@ Gem::Specification.new do |spec|
   spec.name          = "better_pluck"
   spec.version       = BetterPluck::VERSION
   spec.authors       = ["NazarK"]
-  spec.email         = ["nazar@example.com"]
+  spec.email         = ["nazar.kuliev@gmail.com"]
 
   spec.summary       = "Pluck with methods for ActiveRecord"
   spec.description   = "Convert arrays of AR objects to Struct objects including virtual methods."
@@ -24,6 +24,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "concurrent-ruby", "~> 1.0"
   spec.add_dependency "method_source", "~> 1.0"
 
-  spec.add_development_dependency "bundler", ">= 2.0"
+  spec.add_development_dependency "bundler", "~> 2.0"
   spec.add_development_dependency "rake", "~> 13.0"
 end
