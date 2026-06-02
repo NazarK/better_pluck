@@ -119,7 +119,7 @@ module BetterPluck::PluckWithMethods
 
     def _pluck_methods_build_columns(klass, metadata, list, table_alias)
       metadata[:db_columns].each do |col|
-        list << Arel.sql("#{klass.connection.quote_table_name(table_alias)}.\#{col}")
+        list << Arel.sql("#{klass.connection.quote_table_name(table_alias)}.#{col}")
       end
 
       metadata[:associations].each do |assoc_name, sub_metadata|
