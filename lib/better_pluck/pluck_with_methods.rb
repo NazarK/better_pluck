@@ -15,8 +15,7 @@
 
 #NK 2026-10-13, done with Gemini AI
 
-module BetterPluck
-  module PluckWithMethods
+module BetterPluck::PluckWithMethods
   extend ActiveSupport::Concern
 
   # Use Concurrent::Map for thread-safe caching across multiple Puma threads
@@ -26,7 +25,7 @@ module BetterPluck
 
     # usage: zones = Zone.pluck_with_methods(:id, :name, :display_name, partner: [:имя, :email, :display_name], location: [:name, :display_name])
     def pluck_with_methods(*fields_and_methods)
-      require 'method_source' unless defined?(MethodSource)
+      require "method_source" unless defined?(MethodSource)
 
       metadata = _pluck_methods_parse_fields(self, fields_and_methods)
       pluck_columns = []
@@ -120,12 +119,12 @@ module BetterPluck
 
     def _pluck_methods_build_columns(klass, metadata, list, table_alias)
       metadata[:db_columns].each do |col|
-        list << Arel.sql("#{klass.connection.quote_table_name(table_alias)}.#{col}")
+        list << Arel.sql("#{klass.connection.quote_table_name(table_alias)}.\#{col}")
       end
 
       metadata[:associations].each do |assoc_name, sub_metadata|
         assoc_reflection = klass.reflect_on_association(assoc_name)
-        # AR's left_joins usually uses the table name for the join alias unless there's a collision
+        # ARs left_joins usually uses the table name for the join alias unless there is a collision
         _pluck_methods_build_columns(assoc_reflection.klass, sub_metadata, list, assoc_reflection.table_name)
       end
     end
@@ -185,4 +184,3 @@ module BetterPluck
 
   end
 end
-  end
