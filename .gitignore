@@ -1,0 +1,10 @@
+*.gem
+*.rbc
+pkg/
+spec/reports/
+test/tmp/
+test/version_tmp/
+tmp/
+.bundle/
+Gemfile.lock
+.DS_Store
