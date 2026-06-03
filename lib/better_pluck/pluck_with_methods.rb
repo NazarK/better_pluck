@@ -23,6 +23,8 @@ module BetterPluck::PluckWithMethods
 
   class_methods do
 
+
+
     # usage: zones = Zone.pluck_with_methods(:id, :name, :display_name, partner: [:имя, :email, :display_name], location: [:name, :display_name])
     def pluck_with_methods(*fields_and_methods)
       require "method_source" unless defined?(MethodSource)
