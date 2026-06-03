@@ -32,6 +32,19 @@ articles.first.id           # => 1
 articles.first.name_on_site  # => "My Article" (virtual method)
 ```
 
+
+### select_only method
+
+You can also use the `select_only` method which will create field aliases for associations instead of fully fetching activerecord objects for them, main model will be still fetched as activerecord object
+
+```ruby
+articles = Article.select_only(author: [:name])
+
+articles.first.author_name  # => "John Doe"
+```
+
+
+
 ### Associations
 
 You can also pluck data from nested associations:
