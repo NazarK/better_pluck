@@ -153,10 +153,13 @@ module BetterPluck::StructPluck
         # 1st list: database fields and associations
         # 2nd list: virtual methods (copied from ActiveRecord)
         db_and_assoc = metadata[:all_fields] - metadata[:methods].keys
+        metadata[:fields] = db_and_assoc
         cache_key = [metadata[:klass_name], db_and_assoc, metadata[:methods].keys]
 
         STRUCT_CLASSES.compute_if_absent(cache_key) do
-          struct_klass = Struct.new(*metadata[:all_fields])
+          puts metadata[:all_fields]
+          puts db_and_assoc
+          struct_klass = Struct.new(*metadata[:fields])
           metadata[:methods].each do |name, source|
             struct_klass.class_eval(source)
           end
@@ -166,7 +169,7 @@ module BetterPluck::StructPluck
     end
 
     def _struct_pluck_instantiate(struct_klass, metadata, row_data)
-      args = metadata[:all_fields].map do |field|
+      args = metadata[:fields].map do |field|
         if metadata[:db_columns].include?(field)
           row_data.shift
         elsif (sub_metadata = metadata[:associations][field])
