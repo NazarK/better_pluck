@@ -157,8 +157,6 @@ module BetterPluck::StructPluck
         cache_key = [metadata[:klass_name], db_and_assoc, metadata[:methods].keys]
 
         STRUCT_CLASSES.compute_if_absent(cache_key) do
-          puts metadata[:all_fields]
-          puts db_and_assoc
           struct_klass = Struct.new(*metadata[:fields])
           metadata[:methods].each do |name, source|
             struct_klass.class_eval(source)
